@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Production build & PWA generated output
+dist/
+dev-dist/
+
+# Vite & Vitest caches
+.vite/
+coverage/
+*.tsbuildinfo
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+.vscode/*
+!.vscode/extensions.json

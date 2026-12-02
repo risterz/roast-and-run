@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+/* Tokens · Light (exported verbatim from roast-and-run.figcraft) */
+@theme static {
+  --color-canvas: #F7F3EC;
+  --color-surface: #FFFDF9;
+  --color-surface-muted: #EFE7DA;
+  --color-espresso: #1E1612;
+  --color-espresso-elevated: #2D221C;
+  --color-primary: #1C1512;
+  --color-secondary: #5C4E45;
+  --color-muted: #6E5F55;
+  --color-on-dark: #FAF6F0;
+  --color-on-dark-muted: #C8B9AB;
+  --color-crema: #A84D1E;
+  --color-crema-soft: #F8ECE2;
+  --color-matcha: #336143;
+  --color-matcha-soft: #E3EFE7;
+  --color-brass: #C58B2B;
+  --color-subtle: #E5DACB;
+  --color-strong: #C7B6A2;
+}
+
+/* Scale · Default (exported verbatim from roast-and-run.figcraft) */
+@theme static {
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 12px;
+  --spacing-lg: 16px;
+  --spacing-xl: 20px;
+  --spacing-2xl: 24px;
+  --spacing-3xl: 32px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 1000px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  button,
+  a,
+  input,
+  [role="button"] {
+    outline: none;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  [role="button"]:focus-visible {
+    outline: 2px solid #A84D1E;
+    outline-offset: 2px;
+  }
+}
+
+.font-display {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-mono-code {
+  font-family: 'IBM Plex Mono', 'Liberation Mono', ui-monospace, monospace;
+}
+
+.safe-bottom {
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
