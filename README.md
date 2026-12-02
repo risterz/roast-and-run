@@ -4,8 +4,9 @@
 
 **Small-batch specialty coffee order-ahead and cafe stamp passport.**
 
-Built with React 19, TypeScript, Vite 6, Tailwind CSS v4, Framer Motion, offline-ready PWA caching, and a complete 6-screen FigCraft design system.
+Built with React 19, TypeScript, Vite 6, Tailwind CSS v4, Framer Motion, Capacitor Android, offline-ready PWA caching, and a complete 6-screen FigCraft design system.
 
+[![Android APK](https://img.shields.io/badge/Android_APK-v1.0.0_Download-A84D1E?style=flat-square&logo=android&logoColor=FAF6F0)](https://github.com/risterz/roast-and-run/releases/latest)
 [![React](https://img.shields.io/badge/React-19-1E1612?style=flat-square&logo=react&logoColor=FAF6F0)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-Strict-336143?style=flat-square&logo=typescript&logoColor=FAF6F0)](https://www.typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite-6-A84D1E?style=flat-square&logo=vite&logoColor=FAF6F0)](https://vite.dev)
@@ -105,12 +106,15 @@ roast-and-run/
 │   ├── App.tsx                      # Mobile shell, navigation stack, toast, sheet host
 │   ├── App.test.tsx                 # 4 end-to-end UI flow & accessibility tests
 │   └── main.tsx                     # React 19 entrypoint
+├── android/                         # Capacitor Android wrapper, icons, splash & Gradle project
+├── assets/                          # High-res adaptive icon & splash source artwork
 ├── design/
 │   ├── roast-and-run.figcraft       # Native 6-screen FigCraft source + design system
 │   └── roast-and-run-screens.pdf    # 6-page vector design export
 ├── docs/
 │   ├── architecture.md              # State machine, domain rules, PWA & a11y notes
 │   └── screenshots/                 # Verified live browser showcase renders
+├── capacitor.config.ts              # Capacitor Android app ID & splash/status-bar config
 ├── index.html                       # Google Fonts + PWA metadata
 ├── vercel.json                      # Vercel SPA rewrite config
 └── vite.config.ts                   # Vite 6 + Tailwind v4 + Workbox PWA + Vitest
@@ -120,12 +124,19 @@ roast-and-run/
 
 ## Quick Start
 
-### Prerequisites
+### Install on Android (Ready-Made APK)
+
+Download the signed standalone Android APK (`RoastAndRun-v1.0.0.apk`, Android 8.0+ / API 26+, offline assets bundled) from [**Releases**](https://github.com/risterz/roast-and-run/releases/latest), transfer it to your Android device, and tap to install.
+
+### Run From Source
+
+#### Prerequisites
 
 - Node.js `20+`
 - npm `10+`
+- JDK 21 & Android SDK (optional, only for rebuilding the Android APK)
 
-### Install & Run
+#### Install & Run
 
 ```bash
 git clone https://github.com/risterz/roast-and-run.git
@@ -136,7 +147,18 @@ npm run dev
 
 Open `http://localhost:5173`. On desktop screens, Roast & Run automatically frames inside a `393px` dark studio mobile stage; on phones it renders full-bleed with safe-area insets.
 
-### Verification Commands
+#### Build Android APK
+
+```bash
+npm run build
+npx cap sync android
+cd android
+./gradlew assembleRelease
+```
+
+Provide signing credentials via `ROAST_KEYSTORE_PROPERTIES` (pointing to a `keystore.properties` file outside the repository) to produce a signed release APK in `android/app/build/outputs/apk/release/`.
+
+#### Verification Commands
 
 ```bash
 npx tsc --noEmit   # Strict TypeScript check

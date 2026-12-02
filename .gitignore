@@ -22,3 +22,15 @@ Thumbs.db
 npm-debug.log*
 .vscode/*
 !.vscode/extensions.json
+
+# Android signing secrets & local builds
+*.jks
+*.keystore
+keystore.properties
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+android/capacitor-cordova-android-plugins/
+
